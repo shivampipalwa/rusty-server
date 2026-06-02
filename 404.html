@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>404 - Not Found</title>
+        <style>
+            :root {
+                --rust-orange: #dea584;
+                --error-red: #ef4444;
+                --dark-bg: #1a1a1a;
+                --card-bg: #2d2d2d;
+                --text-main: #f5f5f5;
+                --text-muted: #a0a0a0;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family:
+                    system-ui,
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    "Segoe UI",
+                    Roboto,
+                    Oxygen,
+                    Ubuntu,
+                    Cantarell,
+                    "Open Sans",
+                    "Helvetica Neue",
+                    sans-serif;
+                background-color: var(--dark-bg);
+                color: var(--text-main);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                line-height: 1.6;
+            }
+
+            .container {
+                background-color: var(--card-bg);
+                padding: 3rem;
+                border-radius: 12px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+                max-width: 600px;
+                text-align: center;
+                border-top: 5px solid var(--error-red);
+                transition: transform 0.3s ease;
+            }
+
+            .container:hover {
+                transform: translateY(-5px);
+            }
+
+            h1 {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+                color: var(--error-red);
+            }
+
+            .ferris {
+                font-size: 4rem;
+                margin-bottom: 1rem;
+                animation: shake 4s ease-in-out infinite;
+            }
+
+            p {
+                font-size: 1.1rem;
+                margin-bottom: 2rem;
+                color: var(--text-muted);
+            }
+
+            .code-block {
+                background: #1e1e1e;
+                padding: 1rem;
+                border-radius: 6px;
+                font-family: monospace;
+                color: var(--rust-orange);
+                margin-bottom: 2rem;
+                text-align: left;
+            }
+
+            .stats-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+                padding-top: 2rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .stat-box {
+                background: rgba(0, 0, 0, 0.2);
+                padding: 1rem;
+                border-radius: 8px;
+            }
+
+            .stat-title {
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: var(--text-muted);
+                margin-bottom: 0.5rem;
+            }
+
+            .stat-value {
+                font-size: 1.1rem;
+                font-weight: bold;
+                color: var(--text-main);
+            }
+
+            @keyframes shake {
+                0%,
+                100% {
+                    transform: rotate(0deg);
+                }
+                25% {
+                    transform: rotate(-5deg);
+                }
+                75% {
+                    transform: rotate(5deg);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="ferris">🦀❓</div>
+            <h1>404 Not Found</h1>
+            <p>
+                Looks like Ferris got a little lost. The thread pool is ready
+                and waiting, but the requested route returned
+                <code>Option::None</code>.
+            </p>
+
+            <div class="code-block">
+                // The route you requested:<br />
+                let route = match request {<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;Some(path) => serve(path),<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;None => panic!("Where are we?"),<br />
+                };
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-title">Status</div>
+                    <div class="stat-value" style="color: var(--error-red)">
+                        404 Error
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">Action</div>
+                    <div class="stat-value">Dropped</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">Threads</div>
+                    <div class="stat-value">Idle</div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

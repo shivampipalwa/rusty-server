@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Rust Server Active</title>
+        <style>
+            :root {
+                --rust-orange: #dea584;
+                --dark-bg: #1a1a1a;
+                --card-bg: #2d2d2d;
+                --text-main: #f5f5f5;
+                --text-muted: #a0a0a0;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family:
+                    system-ui,
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    "Segoe UI",
+                    Roboto,
+                    Oxygen,
+                    Ubuntu,
+                    Cantarell,
+                    "Open Sans",
+                    "Helvetica Neue",
+                    sans-serif;
+                background-color: var(--dark-bg);
+                color: var(--text-main);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                line-height: 1.6;
+            }
+
+            .container {
+                background-color: var(--card-bg);
+                padding: 3rem;
+                border-radius: 12px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+                max-width: 600px;
+                text-align: center;
+                border-top: 5px solid var(--rust-orange);
+                transition: transform 0.3s ease;
+            }
+
+            .container:hover {
+                transform: translateY(-5px);
+            }
+
+            h1 {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+                color: var(--rust-orange);
+            }
+
+            .ferris {
+                font-size: 4rem;
+                margin-bottom: 1rem;
+                animation: float 3s ease-in-out infinite;
+            }
+
+            p {
+                font-size: 1.1rem;
+                margin-bottom: 2rem;
+                color: var(--text-muted);
+            }
+
+            .stats-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+                margin-top: 2rem;
+                padding-top: 2rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .stat-box {
+                background: rgba(0, 0, 0, 0.2);
+                padding: 1rem;
+                border-radius: 8px;
+            }
+
+            .stat-title {
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: var(--text-muted);
+                margin-bottom: 0.5rem;
+            }
+
+            .stat-value {
+                font-size: 1.2rem;
+                font-weight: bold;
+                color: var(--text-main);
+            }
+
+            @keyframes float {
+                0% {
+                    transform: translateY(0px);
+                }
+                50% {
+                    transform: translateY(-10px);
+                }
+                100% {
+                    transform: translateY(0px);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="ferris">🦀</div>
+            <h1>It Works!</h1>
+            <p>
+                Welcome to your custom-built, multithreaded web server. If you
+                are seeing this page, your ThreadPool is successfully
+                distributing tasks and routing requests.
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-title">Status</div>
+                    <div class="stat-value" style="color: #4ade80">200 OK</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">Memory</div>
+                    <div class="stat-value">Safe</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">Concurrency</div>
+                    <div class="stat-value">Fearless</div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
